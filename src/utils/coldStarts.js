@@ -1,4 +1,4 @@
-const urls = [import.meta.env.VITE_BACKEND_URL];
+const urls = [`${import.meta.env.VITE_BACKEND_URL}/api/wake-up`];
 
 export const warmUpBackend = async () => {
   for (const url of urls) {
