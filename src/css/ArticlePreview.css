@@ -77,3 +77,26 @@
   font-size: 0.8rem;
   font-weight: 500;
 }
+
+.article-preview-content {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.article-preview-content strong {
+  color: #334155;
+  font-weight: 600;
+}
+
+.article-preview-content code {
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 2px 5px;
+  border-radius: 4px;
+}

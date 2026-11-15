@@ -17,10 +17,11 @@ function Editor() {
   const handleAction = () => {
     setToast({
       show: true,
-      message: "🎉 Article saved successfully!",
+      message: "Article saved successfully!",
       type: "success",
     });
   };
+
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -31,19 +32,21 @@ function Editor() {
       createArticle({ values });
       handleAction();
       queryClient.invalidateQueries(["/articles"]);
+
       setTimeout(() => {
         setToast({
           show: false,
-          message: "🎉 Article saved successfully!",
-          type: "danger",
+          message: "",
+          type: "success",
         });
         navigate("/blogs");
       }, 3000);
     } catch (error) {
-      console.log("Error in editor.jsx", error);
+      console.log("Error in Editor.jsx", error);
+
       setToast({
         show: true,
-        message: "❌ Failed to publish article.",
+        message: "Failed to publish article.",
         type: "danger",
       });
     }
@@ -71,8 +74,9 @@ function Editor() {
                   {({ isSubmitting }) => (
                     <>
                       <FormErrors />
+
                       <Form>
-                        <fieldset disabled={isSubmitting}>
+                        <fieldset disabled={isSubmitting || isCreating}>
                           <div className="mb-3">
                             <Field
                               name="title"
@@ -82,22 +86,30 @@ function Editor() {
                             />
                           </div>
 
+                          {/* Article Description */}
                           <div className="mb-3">
                             <Field
                               name="description"
-                              type="text"
-                              className="form-control"
-                              placeholder="What's this article about?"
+                              as="textarea"
+                              className="form-control w-100"
+                              rows={4}
+                              placeholder="Write your article description (Markdown supported)"
                             />
                           </div>
 
+                          {/* Article Body */}
                           <div className="mb-3">
                             <Field
                               name="body"
                               as="textarea"
-                              className="form-control"
-                              rows={8}
-                              placeholder="Write your article (in markdown)"
+                              className="form-control w-100"
+                              rows={12}
+                              placeholder="Write your article body (Markdown supported)"
+                              style={{
+                                resize: "vertical",
+                                width: "100%",
+                                boxSizing: "border-box",
+                              }}
                             />
                           </div>
 
@@ -109,6 +121,7 @@ function Editor() {
                             <button
                               className="btn btn-primary btn-lg"
                               type="submit"
+                              disabled={isCreating || isSubmitting}
                             >
                               Publish Article
                             </button>
@@ -123,6 +136,7 @@ function Editor() {
           </div>
         </div>
       </div>
+
       <ToastMessage
         show={toast.show}
         message={toast.message}

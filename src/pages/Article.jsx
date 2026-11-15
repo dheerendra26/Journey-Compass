@@ -3,6 +3,7 @@ import { ArticleComments, ArticleMeta } from "../components";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import "../css/Article.css";
+import ReactMarkdown from "react-markdown";
 
 function Article() {
   const [article, setArticle] = useState({});
@@ -10,15 +11,20 @@ function Article() {
   const token = localStorage.getItem("jwtToken");
 
   const getArticleBySlug = async (slug) => {
-    const { data } = await axios.get(
-      `${import.meta.env.VITE_BACKEND_URL}/api/articles/${slug}`,
-      {
-        headers: {
-          Authorization: `Token ${token}`,
+    try {
+      const { data } = await axios.get(
+        `${import.meta.env.VITE_BACKEND_URL}/api/articles/${slug}`,
+        {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
         },
-      },
-    );
-    setArticle(data.article);
+      );
+
+      setArticle(data.article);
+    } catch (error) {
+      console.error("Error fetching article:", error);
+    }
   };
 
   useEffect(() => {
@@ -28,9 +34,10 @@ function Article() {
 
   return (
     <div className="article-page">
-      <div className="banner bg-primary text-white py-5 hero-section">
-        <div className="container text-center">
-          <h1 className="display-4">{article?.title}</h1>
+      <div className="banner bg-dark text-white text-center py-5 hero-section">
+        <div className="container px-3 px-sm-4">
+          <h1 className="display-4 logo-font mb-3">{article?.title}</h1>
+
           <ArticleMeta
             author={article?.author}
             createdAt={article?.createdAt}
@@ -41,10 +48,15 @@ function Article() {
       <div className="container py-5">
         <div className="row justify-content-center">
           <div className="col-12 col-md-11 col-lg-9">
-            <div className="p-4 rounded-4 shadow-sm bg-dark text-white mb-5">
-              <p className="lead mb-3">{article?.description}</p>
-              <p style={{ lineHeight: "1.8" }}>{article?.body}</p>
-            </div>
+            <article className="article-content mb-5">
+              <div className="article-description">
+                <ReactMarkdown>{article.description || ""}</ReactMarkdown>
+              </div>
+
+              <div className="article-body">
+                <ReactMarkdown>{article.body || ""}</ReactMarkdown>
+              </div>
+            </article>
 
             <div className="mb-5">
               <ArticleMeta
