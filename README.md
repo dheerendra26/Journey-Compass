@@ -1,38 +1,37 @@
-# Journey Compass - MERN Blogging Website 📝
+# Journey Compass 📝
 
-A full-stack blogging platform built using the MERN stack (MongoDB, Express.js, React, Node.js). Users can sign up and log in using JWT-based authentication, create articles, and comment on posts.
+Journey Compass is a MERN-based blogging platform where users can create, publish, update, and delete articles, interact through comments, and connect with fellow bloggers. It also supports Google OAuth for quick and secure login.
 
 ### 🔐 Hero Page
+
 ![Hero Page](./website-demo/Hero-Page.png)
 
 ## ✨ Features
 
-- 🔐 User Authentication (JWT-based)
-- 📝 Create, Read, Update, and Delete (CRUD) Articles
-- 💬 Comment on Articles
-- 👤 Protected Routes for Logged-in Users
-- 🧾 MongoDB for database storage
-- 🌐 RESTful API with Express.js
-- ⚛️ React frontend with clean UI
-- 👤 Google O-Auth for seamless login
+- 🔐 User Authentication with JWT and Google OAuth 2.0
+- 📝 Create, Read, Update, and Delete Articles
+- 💬 Add and Delete Comments on Articles
+- 👤 User Profiles and Blogger Interaction
+- 🛡️ Protected Routes and Authorization
+- ⚡ Efficient Data Fetching and Caching
 
----
+## 🚀 Tech Stack
 
-## 🚀 Technologies Used
+**Frontend**
 
-**Frontend:**
-- React
-- Axios
+- React.js, Vite
 - React Router DOM
-- React Tan Stack Query
+- TanStack Query
+- Axios
+- Bootstrap
+- Formik
 
-**Backend:**
-- Node.js
-- Express.js
-- MongoDB with Mongoose
-- JSON Web Token (JWT)
-- Bcrypt.js (for password hashing)
+**Backend**
 
-**Documentation** - https://obvious-cosmos-bed.notion.site/API-Documentation-a346a55b65af41d69d3ab229dbcd0173
+- Node.js, Express.js
+- MongoDB, Mongoose
+- JWT Authentication
+- Google OAuth 2.0
+- Bcrypt.js
 
-**Site Live At** - https://journey-compass.netlify.app/
+**Documentation:** [API Documentation](https://obvious-cosmos-bed.notion.site/API-Documentation-a346a55b65af41d69d3ab229dbcd0173)
