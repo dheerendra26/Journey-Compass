@@ -17,9 +17,9 @@ import { warmUpBackend } from "./utils/coldStarts";
 
 function App() {
   useEffect(() => {
-    warmUpBackend(); 
+    warmUpBackend();
   }, []);
-  
+
   function setAuthorizationToken() {
     const jwt = window.localStorage.getItem("jwtToken");
 
@@ -43,7 +43,7 @@ function App() {
         <header>
           <Navbar />
         </header>
-        <main>
+        <main className="main-content">
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/blogs" element={<Home />} />

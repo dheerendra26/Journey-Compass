@@ -57,8 +57,8 @@ function Navbar() {
                 </NavLink>
               </li>
               <li>
-                <NavLink className={styles.link} to={`/@${authUser?.username}`}>
-                  Hi {toTitleCase(authUser?.username || 'User')}
+                <NavLink className={styles.link} to={`/profile`}>
+                  {toTitleCase(authUser?.username || "User")}
                 </NavLink>
               </li>
             </>

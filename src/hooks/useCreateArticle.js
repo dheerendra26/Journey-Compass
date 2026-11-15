@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 
 const creteArticle = async (values) => {
   const { data } = await axios.post(
-    `https://blogging-website-x3hj.onrender.com/api/articles`,
+    `${import.meta.env.VITE_BACKEND_URL}/api/articles`,
     {
       article: { ...values.values },
-    }
+    },
   );
 
   return data;

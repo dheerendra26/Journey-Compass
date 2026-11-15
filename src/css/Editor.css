@@ -7,8 +7,9 @@ body {
 
 .editor-page {
   display: flex;
-  flex-direction: column;
   flex: 1;
+  align-items: center;
+  justify-content: center;
   padding: 2rem 0;
   background-color: #f8f9fa;
 }
@@ -58,8 +59,8 @@ button[type="submit"] {
 }
 
 .btn-primary {
-  background-color: #006A71;
-  border-color: #006A71;
+  background-color: #006a71;
+  border-color: #006a71;
 }
 
 .btn-primary:hover {

@@ -6,12 +6,12 @@ const getArticleComments = async (slug) => {
   const token = localStorage.getItem("jwtToken");
 
   const { data } = await axios.get(
-    `https://blogging-website-x3hj.onrender.com/api/articles/${slug}/comments`,
+    `${import.meta.env.VITE_BACKEND_URL}/api/articles/${slug}/comments`,
     {
       headers: {
         Authorization: `Token ${token}`,
       },
-    }
+    },
   );
 
   return data;

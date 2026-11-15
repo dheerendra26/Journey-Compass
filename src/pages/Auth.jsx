@@ -40,7 +40,7 @@ function Auth() {
   const onSubmit = async (values, actions) => {
     try {
       const { data } = await axios.post(
-        `https://blogging-website-x3hj.onrender.com/api/users${
+        `${import.meta.env.VITE_BACKEND_URL}/api/users${
           isRegister ? "" : "/login"
         }`,
         { user: values },

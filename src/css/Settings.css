@@ -3,9 +3,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 80vh; /* take up most of the viewport */
-  background-color: #f8f9fa; /* light gray background */
-  /* padding: 2rem; */
+  min-height: 80vh;
+  background-color: #f8f9fa;
   flex: 1;
 }
 

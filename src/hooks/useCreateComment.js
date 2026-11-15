@@ -5,8 +5,8 @@ import { useNavigate } from "react-router-dom";
 
 const createCommentApi = async (values) => {
   const { data } = await axios.post(
-    `https://blogging-website-x3hj.onrender.com/api/articles/${values.slug}/comments`,
-    { ...values.values }
+    `${import.meta.env.VITE_BACKEND_URL}/api/articles/${values.slug}/comments`,
+    { ...values.values },
   );
 
   return data;

@@ -4,6 +4,6 @@
   text-decoration: none;
 }
 .colored-text:hover {
-  text-decoration: underline; /* optional */
-  color: #004f53 !important;   /* darker shade on hover (optional) */
+  text-decoration: underline;
+  color: #004f53 !important;
 }

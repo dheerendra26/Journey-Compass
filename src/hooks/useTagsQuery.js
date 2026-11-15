@@ -4,7 +4,7 @@ import axios from "axios";
 
 const getAllTags = async () => {
   const { data } = await axios.get(
-    `https://blogging-website-x3hj.onrender.com/api/tags`
+    `${import.meta.env.VITE_BACKEND_URL}/api/tags`,
   );
   return data;
 };

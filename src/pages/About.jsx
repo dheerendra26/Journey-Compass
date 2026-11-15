@@ -3,8 +3,8 @@ import AboutImage from "/About.avif";
 
 function About() {
   return (
-    <div className="container-fluid min-vh-100 d-flex align-items-center justify-content-center">
-      <div className="container my-5">
+    <div className="about-page container-fluid">
+      <div className="container">
         <div className="row align-items-center">
           <div className="col-12 col-md-6 mb-4 mb-md-0 d-flex justify-content-center align-items-center">
             <img

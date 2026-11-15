@@ -1,7 +1,5 @@
 .article-card {
-  /* background: linear-gradient(135deg, #e0f2fe, #f0f9ff); */
   background-color: #8DBCC7;
-  
   border-radius: 1rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;

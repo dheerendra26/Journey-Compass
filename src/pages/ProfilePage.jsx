@@ -9,7 +9,9 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  const token = localStorage.getItem("jwtToken");
+  const storedToken = localStorage.getItem("jwtToken");
+
+  const token = storedToken ? JSON.parse(atob(storedToken)).token : null;
 
   useEffect(() => {
     if (!token) {
@@ -20,12 +22,12 @@ export default function ProfilePage() {
     const fetchProfile = async () => {
       try {
         const res = await axios.get(
-          "https://blogging-website-x3hj.onrender.com/api/profile",
+          `${import.meta.env.VITE_BACKEND_URL}/api/profile`,
           {
             headers: {
               Authorization: `Token ${token}`,
             },
-          }
+          },
         );
 
         setUser(res.data.user);

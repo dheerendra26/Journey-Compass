@@ -15,13 +15,13 @@ const getAllArticles = async ({ tag = [], feed = false }) => {
 
   try {
     const { data } = await axios.get(
-      "https://blogging-website-x3hj.onrender.com/api/articles/feed",
+      `${import.meta.env.VITE_BACKEND_URL}/api/articles/feed`,
       {
         params,
         headers: {
           Authorization: `Token ${token}`,
         },
-      }
+      },
     );
 
     return data;

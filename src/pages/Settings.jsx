@@ -21,10 +21,10 @@ function Settings() {
   async function onSubmit(values, { setErrors }) {
     try {
       const { data } = await axios.put(
-        `https://blogging-website-x3hj.onrender.com/api/user`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/user`,
         {
           user: values,
-        }
+        },
       );
 
       const updatedUsername = data?.user?.username;

@@ -4,7 +4,7 @@ import axios from "axios";
 
 const getCurrentUser = async () => {
   const { data } = await axios.get(
-    `https://blogging-website-x3hj.onrender.com/api/user`
+    `${import.meta.env.VITE_BACKEND_URL}/api/user`,
   );
 
   return data;

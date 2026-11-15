@@ -140,12 +140,13 @@ const profileController = async (req, res) => {
 
   try {
     const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-    const user = await User.findById(decoded.id).select("username email");
+    const user = await User.findById(decoded.user.id).select("username email");
 
-    if (!user) return res.status(404).json({ message: "User not found" });
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
 
-    // Get articles written by user (optional)
-    const articles = await Article.find({ author: user.username }).select(
+    const articles = await Article.find({ author: user._id }).select(
       "title slug",
     );
 
@@ -158,7 +159,6 @@ const profileController = async (req, res) => {
 
 const googleLogin = async (req, res) => {
   try {
-    
     const { token } = req.body;
 
     if (!token) {
@@ -176,13 +176,12 @@ const googleLogin = async (req, res) => {
 
     const { email, name, picture } = payload;
 
-
     let user = await User.findOne({ email });
 
     if (!user) {
       const hashedPassword = await bcrypt.hash(
         process.env.DEFAULT_PASSWORD,
-        10
+        10,
       );
 
       user = await User.create({

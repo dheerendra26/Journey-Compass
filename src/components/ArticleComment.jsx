@@ -17,7 +17,7 @@ function ArticleComment({ comment, articleSlug }) {
     }
     try {
       await axios.delete(
-        `https://blogging-website-x3hj.onrender.com/api/articles/${articleSlug}/comments/${id}`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/articles/${articleSlug}/comments/${id}`,
         {
           headers: {
             Authorization: `Token ${parsedJwt.token}`,

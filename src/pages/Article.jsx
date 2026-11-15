@@ -11,12 +11,12 @@ function Article() {
 
   const getArticleBySlug = async (slug) => {
     const { data } = await axios.get(
-      `https://blogging-website-x3hj.onrender.com/api/articles/${slug}`,
+      `${import.meta.env.VITE_BACKEND_URL}/api/articles/${slug}`,
       {
         headers: {
           Authorization: `Token ${token}`,
         },
-      }
+      },
     );
     setArticle(data.article);
   };
