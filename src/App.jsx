@@ -14,6 +14,7 @@ import About from "./pages/About";
 import LandingPage from "./pages/LandingPage";
 import ProfilePage from "./pages/ProfilePage";
 import { warmUpBackend } from "./utils/coldStarts";
+import NotFound from "./pages/NotFound";
 
 function App() {
   useEffect(() => {
@@ -71,6 +72,7 @@ function App() {
             <Route path="/about" element={<About />}>
               <Route path="/about" element={<About />} />
             </Route>
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
