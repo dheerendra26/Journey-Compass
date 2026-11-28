@@ -13,17 +13,36 @@ function Home() {
     feed: isAuth,
   });
   const [selectedTags, setSelectedTags] = React.useState([]);
+  const isFirstRender = React.useRef(true);
 
   React.useEffect(() => {
-    setFilters({
-      ...initialFilters,
-      feed: false,
-      tag: selectedTags,
-    });
-  }, [selectedTags]);
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    if (selectedTags.length > 0) {
+      setFilters({
+        ...initialFilters,
+        feed: false,
+        tag: selectedTags,
+      });
+    } else {
+      setFilters({
+        ...initialFilters,
+        feed: isAuth,
+      });
+    }
+  }, [selectedTags, isAuth]);
 
   function onFeedClick() {
+    setSelectedTags([]);
     setFilters({ ...initialFilters, feed: true });
+  }
+
+  function onGlobalFeedClick() {
+    setSelectedTags([]);
+    setFilters({ ...initialFilters, feed: false });
   }
 
   return (
@@ -51,17 +70,25 @@ function Home() {
 
             <div className="col-12 col-lg-8 order-2 order-lg-1">
               <div className="mb-3">
-                <ul className="nav nav-pills">
+                <ul className="nav nav-pills feed-toggle gap-2">
                   {isAuth && (
                     <li className="nav-item">
                       <button
+                        type="button"
                         onClick={onFeedClick}
                         className={classNames("nav-link", {
-                          active: filters.feed,
+                          active: filters.feed && selectedTags.length === 0,
                         })}
                       >
                         Your Feed
                       </button>
+                    </li>
+                  )}
+                  {selectedTags.length > 0 && (
+                    <li className="nav-item">
+                      <span className="nav-link active">
+                        #{selectedTags.join(", #")}
+                      </span>
                     </li>
                   )}
                 </ul>
