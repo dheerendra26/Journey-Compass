@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { warmUpBackend } from "../utils/coldStarts";
 
 const getAllArticles = async ({ tag = [], feed = false }) => {
+  await warmUpBackend();
+
   const token = localStorage.getItem("jwtToken");
   const params = {};
 
@@ -13,22 +16,17 @@ const getAllArticles = async ({ tag = [], feed = false }) => {
     params.feed = true;
   }
 
-  try {
-    const { data } = await axios.get(
-      `${import.meta.env.VITE_BACKEND_URL}/api/articles/feed`,
-      {
-        params,
-        headers: {
-          Authorization: `Token ${token}`,
-        },
+  const { data } = await axios.get(
+    `${import.meta.env.VITE_BACKEND_URL}/api/articles/feed`,
+    {
+      params,
+      headers: {
+        Authorization: `Token ${token}`,
       },
-    );
+    },
+  );
 
-    return data;
-  } catch (error) {
-    console.error(error?.response?.data || error.message);
-    throw error;
-  }
+  return data;
 };
 
 function useArticlesQuery(filters) {
@@ -36,18 +34,30 @@ function useArticlesQuery(filters) {
     isLoading: isArticlesLoading,
     data: articles,
     error: ArticlesError,
+    refetch,
   } = useQuery({
     queryKey: ["articles", filters],
     queryFn: () => getAllArticles(filters),
     refetchOnWindowFocus: true,
     staleTime: 0,
-    cacheTime: 0,
+    gcTime: 0,
+    retry: (failureCount, error) => {
+      const status = error?.response?.status;
+
+      if (status && status < 500) {
+        return false;
+      }
+
+      return failureCount < 3;
+    },
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 8000),
   });
 
   return {
     isArticlesLoading,
     articles,
     ArticlesError,
+    refetch,
   };
 }
 

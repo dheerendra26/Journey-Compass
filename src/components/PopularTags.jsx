@@ -1,5 +1,20 @@
 import React from "react";
 import { useTagsQuery } from "../hooks";
+import "../css/PopularTags.css";
+
+function PopularTagsSkeleton() {
+  return (
+    <div className="popular-tags-skeleton">
+      {Array.from({ length: 12 }).map((_, index) => (
+        <span
+          key={index}
+          className="popular-tag-skeleton-pill"
+          style={{ width: `${55 + (index % 4) * 15}px` }}
+        />
+      ))}
+    </div>
+  );
+}
 
 function PopularTags({ selectedTags, setSelectedTags }) {
   const { isTagsLoading, tags } = useTagsQuery();
@@ -17,53 +32,44 @@ function PopularTags({ selectedTags, setSelectedTags }) {
   };
 
   return (
-    <div className="p-4 rounded-4 shadow-sm">
-      <h5 className="fw-bold mb-3 text-gradient text-center text-md-start">
-        🔥 Popular Tags
-      </h5>
+    <div className="popular-tags-container p-4 rounded-4 shadow-sm">
+      <div className="d-flex align-items-center justify-content-between mb-3">
+        <h5 className="fw-bold mb-0 text-gradient">🔥 Popular Tags</h5>
 
-      {selectedTags.length > 0 && (
-        <div className="mb-3 text-center text-md-start">
+        {selectedTags.length > 0 && (
           <button
-            className="btn btn-sm btn-outline-danger"
+            className="btn btn-sm btn-outline-danger popular-tags-clear"
             onClick={clearFilters}
           >
-            Clear Filters
+            Clear filters
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {isTagsLoading ? (
-        <div className="text-center text-muted">Loading tags...</div>
-      ) : (
-        <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
-          {tags?.tags?.map((tag) => {
+        <PopularTagsSkeleton />
+      ) : tags?.tags?.length > 0 ? (
+        <div className="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+          {tags.tags.map((tag) => {
             const isSelected = selectedTags.includes(tag);
+
             return (
-              <span
+              <button
                 key={tag}
-                className="tag-pill px-3 py-2 rounded-pill"
-                style={{
-                  background: isSelected
-                    ? "linear-gradient(135deg, #2980b9 0%, #6dd5fa 100%)"
-                    : "linear-gradient(135deg, #74ebd5 0%, #9face6 100%)",
-                  color: "#fff",
-                  fontWeight: 500,
-                  fontSize: "0.95rem",
-                  boxShadow: isSelected
-                    ? "0 4px 12px rgba(0, 0, 0, 0.2)"
-                    : "0 2px 8px rgba(0, 0, 0, 0.1)",
-                  transform: isSelected ? "scale(1.05)" : "scale(1)",
-                  transition: "all 0.2s ease",
-                  cursor: "pointer",
-                }}
+                type="button"
+                className={`popular-tag-pill ${isSelected ? "selected" : ""}`}
+                aria-pressed={isSelected}
                 onClick={() => toggleTag(tag)}
               >
                 #{tag}
-              </span>
+              </button>
             );
           })}
         </div>
+      ) : (
+        <p className="text-muted text-center mb-0">
+          No popular tags available.
+        </p>
       )}
     </div>
   );

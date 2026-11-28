@@ -75,3 +75,124 @@
   border-radius: 999px;
   font-weight: 500;
 }
+
+.article-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.article-skeleton {
+  border: 1px solid rgba(128, 128, 128, 0.15);
+  border-radius: 10px;
+  background: var(--bs-body-bg, #fff);
+  min-height: 190px;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg,
+      rgba(128, 128, 128, 0.10) 25%,
+      rgba(128, 128, 128, 0.20) 50%,
+      rgba(128, 128, 128, 0.10) 75%);
+  background-size: 200% 100%;
+  animation: article-shimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+.skeleton-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.skeleton-line {
+  height: 12px;
+}
+
+
+.article-loading-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 0;
+  color: var(--bs-secondary-color, #777);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.article-loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(128, 128, 128, 0.2);
+  border-top-color: var(--bs-primary, #0d6efd);
+  border-radius: 50%;
+  animation: article-spin 0.8s linear infinite;
+}
+
+.article-loading-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.article-loading-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: article-dot 1.2s ease-in-out infinite;
+}
+
+.article-loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.article-loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes article-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+@keyframes article-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes article-dot {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .article-loading-spinner,
+  .article-loading-dots span {
+    animation: none;
+  }
+}

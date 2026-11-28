@@ -5,3 +5,75 @@
 .popular-tags:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
+
+.popular-tags-container {
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(128, 128, 128, 0.12);
+}
+
+.popular-tags-skeleton {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.popular-tag-skeleton-pill {
+  height: 34px;
+  border-radius: 50px;
+  background: linear-gradient(90deg,
+      rgba(128, 128, 128, 0.10) 25%,
+      rgba(128, 128, 128, 0.20) 50%,
+      rgba(128, 128, 128, 0.10) 75%);
+  background-size: 200% 100%;
+  animation: popular-tag-shimmer 1.5s ease-in-out infinite;
+}
+
+.popular-tag-pill {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.popular-tag-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.popular-tag-pill.selected {
+  background: linear-gradient(135deg, #2980b9 0%, #6dd5fa 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.popular-tag-pill:focus-visible,
+.popular-tags-clear:focus-visible {
+  outline: 2px solid var(--bs-primary, #0d6efd);
+  outline-offset: 3px;
+}
+
+@keyframes popular-tag-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popular-tag-skeleton-pill {
+    animation: none;
+  }
+
+  .popular-tag-pill {
+    transition: none;
+  }
+}
