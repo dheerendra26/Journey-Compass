@@ -6,6 +6,10 @@ Journey Compass is a MERN-based blogging platform where users can create, publis
 
 ![Hero Page](./website-demo/Hero-Page.png)
 
+## 🚀 Live Demo
+
+[View Live Demo](https://journey-compass.netlify.app)
+
 ## ✨ Features
 
 - 🔐 User Authentication with JWT and Google OAuth 2.0
